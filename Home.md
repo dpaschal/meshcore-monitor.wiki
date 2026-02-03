@@ -28,6 +28,7 @@
   - Node and contact discovery
   - Broadcast and direct messaging
   - Advert sending for presence announcement
+  - **Map visualization** - View MeshCore nodes with GPS on the map
   - Remote admin capabilities (coming soon)
 
   Quick Links

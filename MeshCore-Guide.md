@@ -71,6 +71,52 @@
   - Timestamp for each message
   - Sender/recipient information
 
+  Map Display
+
+  MeshCore nodes with GPS coordinates appear on the map alongside Meshtastic nodes.
+
+  **Viewing MeshCore Nodes on Map**
+
+  1. Connect to your MeshCore device
+  2. Navigate to the **Nodes** tab
+  3. Ensure **Show MeshCore** is checked in the map controls
+  4. MeshCore nodes appear as purple markers with "MC" label
+
+  **Setting GPS Coordinates**
+
+  MeshCore devices need GPS coordinates set to appear on the map. To enable GPS sharing:
+
+  ```python
+  import asyncio
+  from meshcore import MeshCore, SerialConnection
+
+  async def set_gps():
+      cx = SerialConnection('/dev/wio-meshcore', baudrate=115200)
+      mc = MeshCore(cx)
+      await mc.connect()
+
+      # Enable location sharing in advertisements
+      await mc.commands.set_advert_loc_policy(1)
+
+      # Set coordinates (latitude, longitude)
+      await mc.commands.set_coords(35.7796, -78.6382)
+
+      # Broadcast new position
+      await mc.commands.send_advert()
+
+      await mc.disconnect()
+
+  asyncio.run(set_gps())
+  ```
+
+  **Map Marker Types**
+
+  - **Purple "MC" markers** - MeshCore nodes
+  - **Blue markers** - Meshtastic nodes
+  - **Green "(local)" marker** - Your local node
+
+  > **Note:** Nodes at the same location have a slight offset to prevent overlap.
+
   Understanding the Interface
 
   Status Bar
