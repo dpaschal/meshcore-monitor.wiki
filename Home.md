@@ -1,4 +1,4 @@
-MeshCore Monitor
+  MeshCore Monitor
 
   Welcome to the MeshCore Monitor wiki! This is your comprehensive guide to monitoring both Meshtastic and MeshCore mesh networks from a single web interface.
 
@@ -31,21 +31,14 @@ MeshCore Monitor
   - Remote admin capabilities (coming soon)
 
   Quick Links
-  ┌──────────────────────┬────────────────────────────────────────────┐
-  │         Page         │                Description                 │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[Installation]]     │ How to install and set up MeshCore Monitor │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[Configuration]]    │ Environment variables and settings         │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[MeshCore-Guide]]   │ Using MeshCore features                    │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[Meshtastic-Guide]] │ Using Meshtastic features                  │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[Troubleshooting]]  │ Common issues and solutions                │
-  ├──────────────────────┼────────────────────────────────────────────┤
-  │ [[API-Reference]]    │ REST API documentation                     │
-  └──────────────────────┴────────────────────────────────────────────┘
+
+  - [[Installation]] - How to install and set up MeshCore Monitor
+  - [[Configuration]] - Environment variables and settings
+  - [[MeshCore-Guide]] - Using MeshCore features
+  - [[Meshtastic-Guide]] - Using Meshtastic features
+  - [[Troubleshooting]] - Common issues and solutions
+  - [[API-Reference]] - REST API documentation
+
   Community
 
   - GitHub Issues: https://github.com/dpaschal/meshcore-monitor/issues
