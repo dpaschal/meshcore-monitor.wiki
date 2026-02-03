@@ -241,6 +241,49 @@
   2. Check for event listener leaks
     - Ensure connections are properly cleaned up
 
+  JavaScript Heap Out of Memory
+
+  Symptoms:
+  - "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory"
+  - Server crashes during startup or operation
+  - V8 garbage collection messages before crash
+
+  Solutions:
+
+  1. Use the default start script (v1.0.3+)
+    - As of v1.0.3, `npm start` automatically allocates 4GB heap
+    - Just run: `npm start`
+
+  2. Manual heap size increase (older versions)
+    - Set NODE_OPTIONS before starting:
+  ```bash
+  export NODE_OPTIONS="--max-old-space-size=4096"
+  npm start
+  ```
+    - Or run directly:
+  ```bash
+  node --max-old-space-size=4096 dist/server/server.js
+  ```
+
+  3. For systemd service
+    - Add to your service file:
+  ```ini
+  [Service]
+  Environment="NODE_OPTIONS=--max-old-space-size=4096"
+  ```
+
+  4. For Docker deployments
+    - Add to docker-compose.yml:
+  ```yaml
+  environment:
+    - NODE_OPTIONS=--max-old-space-size=4096
+  ```
+
+  5. If still running out of memory
+    - Increase to 8192 (8GB) for larger networks
+    - Check system has enough RAM available
+    - Consider PostgreSQL instead of SQLite for large datasets
+
   Getting Help
 
   If these solutions don't resolve your issue:
